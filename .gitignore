@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# PyInstaller & Build Artifacts
+build/
+dist/
+release/
+*.exe
+*.zip
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Local runtime & database files
+*.db
+*.db-wal
+*.db-shm
+runtime.json
+.env
+.env.*
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# External local helper directories
+kele-ai-skills-main/

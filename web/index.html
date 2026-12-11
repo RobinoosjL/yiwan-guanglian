@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="zh-CN" translate="no" class="notranslate"><head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Language" content="zh-CN">
+    <meta name="google" content="notranslate">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>亿万光联</title>
+    <style>
+      html, body { height: 100%; }
+      body { margin: 0; background: #000; }
+      html.floating-window, body.floating-window, html.floating-window body {
+        background: transparent !important;
+        background-color: transparent !important;
+      }
+      .floating-window #boot-splash {
+        display: none !important;
+      }
+      #boot-splash {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+        color: rgba(226, 232, 240, 0.75);
+        background: #000;
+      }
+      #boot-splash > div {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+      }
+      #boot-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(59, 130, 246, 0.9);
+        box-shadow: 0 0 14px rgba(59, 130, 246, 0.5);
+        animation: bootPulse 1.2s ease-in-out infinite;
+      }
+      @keyframes bootPulse {
+        0%, 100% { transform: scale(0.85); opacity: 0.55; }
+        50% { transform: scale(1.0); opacity: 1.0; }
+      }
+    </style>
+    <script>
+      (function() {
+        try {
+          var currentScript = document.currentScript;
+          var nonce = currentScript ? (currentScript.nonce || currentScript.getAttribute('nonce')) : null;
+          if (!nonce) {
+            var el = document.querySelector('style[nonce], script[nonce]');
+            nonce = el ? (el.nonce || el.getAttribute('nonce')) : null;
+          }
+          if (nonce) {
+            window.__CSP_NONCE__ = nonce;
+          }
+          var windowType = typeof window !== 'undefined'
+            ? new URLSearchParams(window.location.search).get('window')
+            : null;
+          if (windowType === 'floating-monitor' || windowType === 'notification-popup') {
+            document.documentElement.classList.add('floating-window');
+            document.documentElement.style.background = 'transparent';
+            document.documentElement.style.backgroundColor = 'transparent';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script src="/tauri_bridge.js"></script>
+    <script src="/yiwan_studio.js" defer></script>
+    <script type="module" crossorigin="" src="/assets/main-wgZWorMv.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/main-Cb_Ua-1K.css">
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot-splash" aria-label="boot">
+        <div>
+          <span id="boot-dot"></span>
+          <span>正在加载数据…</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.__BOOT_TS__ = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()
+      window.addEventListener('contextmenu', function(e) { e.preventDefault() }, { capture: true })
+    </script>
+
+  
+
+</body></html>

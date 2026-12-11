@@ -1,0 +1,111 @@
+{
+  "dataSource": "web",
+  "marketData": {
+    "sources": [
+      {
+        "id": "tencent",
+        "name": "T",
+        "type": "realtime",
+        "url": "https://qt.gtimg.cn/q=${market}${code}",
+        "parser": {
+          "type": "splitter",
+          "rule": "~",
+          "mapping": {
+            "name": 1,
+            "code": 2,
+            "price": 3,
+            "preClose": 4,
+            "open": 5,
+            "volume": 6,
+            "bids": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "asks": [
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28
+            ],
+            "time": 30,
+            "amount": 37,
+            "high": 33,
+            "low": 34
+          }
+        }
+      },
+      {
+        "id": "sina",
+        "name": "X",
+        "type": "realtime",
+        "url": "http://hq.sinajs.cn/list=${market}${code}",
+        "headers": {
+          "Referer": "http://finance.sina.com.cn/"
+        },
+        "parser": {
+          "type": "splitter",
+          "rule": ",",
+          "mapping": {
+            "name": 0,
+            "open": 1,
+            "preClose": 2,
+            "price": 3,
+            "high": 4,
+            "low": 5,
+            "bids": [
+              11,
+              10,
+              13,
+              12,
+              15,
+              14,
+              17,
+              16,
+              19,
+              18
+            ],
+            "asks": [
+              21,
+              20,
+              23,
+              22,
+              25,
+              24,
+              27,
+              26,
+              29,
+              28
+            ],
+            "time": 31,
+            "volume": 8,
+            "amount": 9
+          }
+        }
+      }
+    ],
+    "defaults": {
+      "realtime": "tencent",
+      "history": "tencent"
+    },
+    "updateInterval": {
+      "realtime": 3000,
+      "history": 60000
+    }
+  },
+  "_ts": 1795617084,
+  "_sig": "zwimcS8msy9cf7j1rfD8sL4qYPiK54kAq/Mp5uviiMAsfWZU+9GbbFzTmEDHVEfc6XbowpDEOYS4ZPfUuTWeBg=="
+}

@@ -1,0 +1,14 @@
+[project]
+name = "yiwan-guanglian"
+version = "4.0.0"
+description = "亿万光联 — 本地量化多策略盯盘、多数据源与 AI 深度分析桌面应用"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = ["frontend", "web", "build", "dist", "kele-ai-skills-main"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]
